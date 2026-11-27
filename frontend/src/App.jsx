@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, clearToken, getToken } from "./api";
 import AuthPage from "./AuthPage";
-
+import ChatPage from "./ChatPage";
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(!!getToken());
@@ -29,10 +29,5 @@ export default function App() {
   if (loading) return <p style={{ padding: 20 }}>Loading...</p>;
   if (!user) return <AuthPage onAuth={loadUser} />;
 
-  return (
-    <div style={{ padding: 20 }}>
-      <h2>Logged in as {user.username}</h2>
-      <button onClick={logout}>Log out</button>
-    </div>
-  );
+    return <ChatPage user={user} onLogout={logout} />;
 }
