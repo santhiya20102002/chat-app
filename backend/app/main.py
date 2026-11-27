@@ -20,7 +20,11 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Chat API", lifespan=lifespan)
 
-origins = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").split(",")
+origins = [
+    o.strip().rstrip("/")
+    for o in os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").split(",")
+    if o.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
