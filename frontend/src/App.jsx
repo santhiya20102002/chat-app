@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, clearToken, getToken } from "./api";
 import AuthPage from "./AuthPage";
 import ChatPage from "./ChatPage";
+
 export default function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(!!getToken());
@@ -26,8 +27,13 @@ export default function App() {
     setUser(null);
   }
 
-  if (loading) return <p style={{ padding: 20 }}>Loading...</p>;
+  if (loading) {
+    return (
+      <div className="spinner-wrap">
+        <div className="spinner" />
+      </div>
+    );
+  }
   if (!user) return <AuthPage onAuth={loadUser} />;
-
-    return <ChatPage user={user} onLogout={logout} />;
+  return <ChatPage user={user} onLogout={logout} />;
 }
